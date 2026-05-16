@@ -1,0 +1,12 @@
+{
+  "name": "job-tracker-fetcher",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "fetch": "node fetch-gmail.js"
+  },
+  "dependencies": {
+    "googleapis": "^144.0.0"
+  }
+}

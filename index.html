@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job Hunt — Akanksha Singh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%238b5cf6'/%3E%3Cstop offset='1' stop-color='%23ec4899'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='100' height='100' rx='22' fill='url(%23g)'/%3E%3Ctext x='50%25' y='62%25' font-family='Inter,sans-serif' font-size='52' font-weight='800' text-anchor='middle' fill='white'%3EA%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<div class="bg-aurora"><div class="orb-3"></div></div>
+<div class="bg-grain"></div>
+
+<div class="shell">
+
+  <!-- Header -->
+  <header class="header">
+    <div class="brand">
+      <div class="brand-mark">JH</div>
+      <div class="brand-text">
+        <h1>JobHunt</h1>
+        <p>Auto-tracked from Gmail · Updated just now</p>
+      </div>
+    </div>
+    <div class="header-right">
+      <button class="theme-toggle" id="theme-toggle" aria-label="Toggle theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+      </button>
+      <div class="user-chip">
+        <div class="user-avatar">A</div>
+        <span>akanksha.singh4446@gmail.com</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero">
+    <div class="hero-eyebrow">Live · Synced 2026-05-16</div>
+    <h2>Your job search, <span class="accent">in motion.</span></h2>
+    <p>A real-time view of every role you've applied for — pulled straight from your inbox, organized, and ready to act on.</p>
+  </section>
+
+  <!-- Stat cards -->
+  <div class="stats" id="stats"></div>
+
+  <!-- Job-type stat row -->
+  <div class="stats" id="type-stats" style="margin-bottom:48px"></div>
+
+  <!-- Charts row -->
+  <div class="charts">
+    <div class="card">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <h3>Application velocity</h3>
+          <p>Daily submission volume</p>
+        </div>
+        <div class="legend">
+          <span><span class="legend-dot" style="background:#8b5cf6"></span>Applications</span>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="timeline"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <h3>By role type</h3>
+          <p>What you're targeting</p>
+        </div>
+      </div>
+      <div class="chart-wrap"><canvas id="category"></canvas></div>
+    </div>
+  </div>
+
+  <!-- Row 2 charts -->
+  <div class="charts-row-2">
+    <div class="card">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <h3>By source</h3>
+          <p>Where applications are routed</p>
+        </div>
+      </div>
+      <div class="chart-wrap" style="height:340px"><canvas id="source"></canvas></div>
+    </div>
+
+    <div class="card">
+      <div class="section-head" style="margin-bottom:0">
+        <div>
+          <h3>Top companies</h3>
+          <p>Most applications submitted</p>
+        </div>
+      </div>
+      <div class="companies" id="companies"></div>
+    </div>
+  </div>
+
+  <!-- Application list -->
+  <section class="section">
+    <div class="section-head">
+      <div>
+        <h3>All applications</h3>
+        <p><span id="row-count">—</span> rows · sorted by most recent</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="table-controls">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="search" type="text" placeholder="Search company, role, or source...">
+        </div>
+        <div class="filter-chips">
+          <button class="chip active" data-filter="all">All</button>
+          <button class="chip" data-filter="applied">Applied</button>
+          <button class="chip" data-filter="rejected">Rejected</button>
+          <button class="chip" data-filter="Product">Product</button>
+          <button class="chip" data-filter="Strategy & Ops">Strategy &amp; Ops</button>
+          <button class="chip" data-filter="Program">Program</button>
+          <button class="chip" data-filter="Operations">Operations</button>
+        </div>
+      </div>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Role</th>
+              <th>Category</th>
+              <th>Source</th>
+              <th>Applied</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody id="rows"></tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <!-- Drawer -->
+  <div class="drawer-backdrop" id="drawer-backdrop"></div>
+  <aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="drawer-header">
+      <button class="drawer-close" id="drawer-close" aria-label="Close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+      </button>
+      <div id="drawer-header-content"></div>
+    </div>
+    <div class="drawer-body" id="drawer-body"></div>
+  </aside>
+
+  <footer class="footer">
+    <div>JobHunt · Built from Gmail inbox · 2026</div>
+    <div>Made with ❤️ for the search</div>
+  </footer>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
