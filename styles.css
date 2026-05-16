@@ -130,6 +130,9 @@ html, body {
   margin: 0 auto;
   padding: 40px 32px 80px;
 }
+@media (max-width: 640px) {
+  .shell { padding: 20px 16px 60px; }
+}
 
 /* ============ Header ============ */
 .header {
@@ -138,6 +141,12 @@ html, body {
   align-items: center;
   margin-bottom: 56px;
   animation: fadeUp 0.7s ease both;
+  gap: 12px;
+}
+@media (max-width: 640px) {
+  .header { margin-bottom: 32px; }
+  .user-chip span { display: none; }
+  .user-chip { padding: 4px; }
 }
 .brand {
   display: flex;
@@ -204,6 +213,7 @@ html, body {
   margin-bottom: 48px;
   animation: fadeUp 0.8s 0.05s ease both;
 }
+@media (max-width: 640px) { .hero { margin-bottom: 28px; } .hero p { font-size: 14px; } }
 .hero-eyebrow {
   display: inline-flex; align-items: center; gap: 8px;
   padding: 6px 12px;
@@ -298,6 +308,13 @@ html, body {
   letter-spacing: -0.02em; margin-top: 6px;
   line-height: 1;
   font-variant-numeric: tabular-nums;
+}
+@media (max-width: 640px) {
+  .stat { padding: 18px; }
+  .stat-value { font-size: 30px; }
+  .stat-icon { width: 34px; height: 34px; margin-bottom: 12px; }
+  .stat-icon svg { width: 16px; height: 16px; }
+  .stats { gap: 12px; }
 }
 .stat-meta {
   margin-top: 10px; font-size: 12px; color: var(--text-faint);
@@ -427,7 +444,8 @@ html, body {
   display: flex; gap: 6px; flex-wrap: wrap;
 }
 .chip {
-  padding: 9px 14px;
+  padding: 10px 16px;
+  min-height: 38px;
   background: var(--stat-bg);
   border: 1px solid var(--border);
   border-radius: 999px;
@@ -437,6 +455,7 @@ html, body {
   font-family: inherit;
   font-weight: 500;
   transition: all .2s ease;
+  white-space: nowrap;
 }
 .chip:hover { border-color: var(--border-strong); color: var(--text); }
 .chip.active {
@@ -454,6 +473,7 @@ html, body {
   overflow-x: auto;
   border-radius: 14px;
   border: 1px solid var(--border);
+  -webkit-overflow-scrolling: touch;
 }
 table {
   width: 100%;
@@ -483,6 +503,49 @@ tbody tr {
 tbody tr:hover { background: var(--row-hover); }
 tbody tr:last-child td { border-bottom: none; }
 
+/* Mobile: turn table rows into stacked cards */
+@media (max-width: 700px) {
+  .card { padding: 18px; border-radius: 18px; }
+  .table-wrap { border: none; border-radius: 0; overflow: visible; }
+  table, thead, tbody, tr, td, th { display: block; }
+  thead { display: none; }
+  tbody tr {
+    background: var(--stat-bg);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    margin-bottom: 12px;
+  }
+  tbody tr:hover { background: var(--stat-bg); }
+  tbody tr td {
+    padding: 4px 0;
+    border-bottom: none;
+    font-size: 13px;
+    color: var(--text-dim);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  tbody tr td:first-child {
+    padding-bottom: 8px;
+    margin-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+  tbody tr td .row-company { font-size: 15px; color: var(--text); }
+  tbody tr td:nth-child(2) {
+    color: var(--text);
+    font-weight: 500;
+    display: block;
+    padding-bottom: 8px;
+  }
+  /* Labeled rows */
+  tbody tr td:nth-child(3)::before { content: 'Type'; color: var(--text-faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  tbody tr td:nth-child(4)::before { content: 'Source'; color: var(--text-faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  tbody tr td:nth-child(5)::before { content: 'Applied'; color: var(--text-faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+  tbody tr td:nth-child(6)::before { content: 'Status'; color: var(--text-faint); font-size: 11px; text-transform: uppercase; letter-spacing: 0.06em; }
+}
+
 .row-company {
   display: flex; align-items: center; gap: 12px;
   font-weight: 600;
@@ -500,6 +563,12 @@ tbody tr:last-child td { border-bottom: none; }
 .tag-rejected  { background: rgba(239,68,68,0.12); color: #fca5a5; border: 1px solid rgba(239,68,68,0.3); }
 .tag-offer     { background: rgba(16,185,129,0.15); color: #6ee7b7; border: 1px solid rgba(16,185,129,0.3); }
 
+/* Light theme — tags need darker, more saturated text for contrast on the cream background */
+[data-theme="light"] .tag-applied   { background: rgba(139,92,246,0.16); color: #5b21b6; border-color: rgba(91,33,182,0.35); }
+[data-theme="light"] .tag-interview { background: rgba(245,158,11,0.18); color: #92400e; border-color: rgba(146,64,14,0.35); }
+[data-theme="light"] .tag-rejected  { background: rgba(239,68,68,0.14); color: #991b1b; border-color: rgba(153,27,27,0.35); }
+[data-theme="light"] .tag-offer     { background: rgba(16,185,129,0.16); color: #065f46; border-color: rgba(6,95,70,0.35); }
+
 .cat-tag {
   display: inline-block;
   padding: 3px 9px; border-radius: 8px;
@@ -508,6 +577,7 @@ tbody tr:last-child td { border-bottom: none; }
   color: var(--text-dim);
   border: 1px solid var(--border);
 }
+[data-theme="light"] .cat-tag { color: #4a4360; background: rgba(255,255,255,0.55); }
 
 .empty {
   padding: 40px 20px; text-align: center;
@@ -655,6 +725,86 @@ tbody tr:last-child td { border-bottom: none; }
   border-top: 1px solid var(--border);
   display: flex; justify-content: space-between; align-items: center;
   font-size: 12px; color: var(--text-faint);
+}
+
+/* ============ Password gate ============ */
+.gate {
+  min-height: 100vh;
+  display: grid; place-items: center;
+  padding: 24px;
+}
+.gate-card {
+  width: 100%; max-width: 380px;
+  padding: 32px 28px 28px;
+  background: var(--card-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: 22px;
+  box-shadow: 0 30px 80px rgba(0,0,0,0.18);
+  text-align: center;
+  animation: fadeUp 0.5s ease both;
+}
+.gate-mark {
+  width: 56px; height: 56px;
+  border-radius: 16px;
+  background: var(--grad-hero);
+  color: white;
+  display: grid; place-items: center;
+  font-weight: 800; font-size: 20px;
+  margin: 0 auto 20px;
+  box-shadow: 0 10px 32px rgba(139,92,246,0.4);
+}
+.gate-card h1 {
+  font-size: 22px; font-weight: 700; letter-spacing: -0.01em;
+  margin-bottom: 6px;
+}
+.gate-card > p {
+  font-size: 13px; color: var(--text-dim);
+  margin-bottom: 18px;
+}
+.gate-error {
+  background: rgba(239,68,68,0.12);
+  border: 1px solid rgba(239,68,68,0.3);
+  color: #b91c1c;
+  font-size: 12px;
+  padding: 8px 12px;
+  border-radius: 10px;
+  margin-bottom: 14px;
+}
+[data-theme="light"] .gate-error { color: #991b1b; }
+.gate-card form { display: flex; flex-direction: column; gap: 10px; }
+.gate-card input {
+  width: 100%;
+  padding: 14px 16px;
+  background: var(--stat-bg);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--text);
+  font-size: 15px;
+  font-family: inherit;
+  outline: none;
+  transition: all .2s ease;
+}
+.gate-card input:focus {
+  border-color: rgba(139,92,246,0.5);
+  box-shadow: 0 0 0 3px rgba(139,92,246,0.18);
+}
+.gate-card button {
+  padding: 14px 16px;
+  border: none;
+  border-radius: 12px;
+  background: var(--grad-hero);
+  color: white;
+  font-size: 14px; font-weight: 600;
+  font-family: inherit;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(139,92,246,0.35);
+  transition: transform .15s ease, box-shadow .15s ease;
+}
+.gate-card button:hover { transform: translateY(-1px); }
+.gate-card button:disabled { opacity: 0.6; cursor: wait; }
+.gate-hint {
+  margin-top: 16px;
+  font-size: 11px; color: var(--text-faint);
 }
 
 /* ============ Animations ============ */

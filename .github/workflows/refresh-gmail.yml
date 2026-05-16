@@ -24,7 +24,7 @@ jobs:
         working-directory: scripts
         run: npm install --no-audit --no-fund
 
-      - name: Fetch latest Gmail data
+      - name: Fetch latest Gmail data (writes plaintext data.js)
         working-directory: scripts
         env:
           GMAIL_CLIENT_ID:     ${{ secrets.GMAIL_CLIENT_ID }}
@@ -32,14 +32,19 @@ jobs:
           GMAIL_REFRESH_TOKEN: ${{ secrets.GMAIL_REFRESH_TOKEN }}
         run: node fetch-gmail.js
 
-      - name: Commit & push if data changed
+      - name: Encrypt data.js → data.enc.js
+        env:
+          SITE_PASSPHRASE: ${{ secrets.SITE_PASSPHRASE }}
+        run: node scripts/encrypt-data.js
+
+      - name: Commit & push if encrypted data changed
         run: |
-          if git diff --quiet data.js; then
+          if git diff --quiet data.enc.js; then
             echo "No changes — skipping commit."
             exit 0
           fi
           git config user.name  "job-tracker-bot"
           git config user.email "bot@users.noreply.github.com"
-          git add data.js
+          git add data.enc.js
           git commit -m "chore: refresh Gmail data ($(date -u +%Y-%m-%d))"
           git push

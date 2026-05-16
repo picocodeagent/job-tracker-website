@@ -4,3 +4,6 @@ node_modules/
 .env
 .env.local
 scripts/.cache/
+# Plaintext data must never be committed to the public repo — only data.enc.js is shipped
+data.js
+

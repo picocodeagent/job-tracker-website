@@ -143,9 +143,10 @@ document.querySelectorAll('[data-jump-filter]').forEach(el => {
 });
 
 // ====== Theme handling ======
+// Light is the default. localStorage 'theme' override only if explicitly set to 'dark'.
 const root = document.documentElement;
 const stored = localStorage.getItem('theme');
-if (stored === 'light') root.setAttribute('data-theme', 'light');
+if (stored !== 'dark') root.setAttribute('data-theme', 'light');
 
 function themeColors() {
   const cs = getComputedStyle(root);
